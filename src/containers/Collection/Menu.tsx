@@ -24,7 +24,7 @@ export const CollectionMenu: React.FC<{ collectionId: string }> = ({
   const appDispatch = useContext(AppDispatchContext);
   return (
     <div className="flex items-center justify-center w-9 h-9  cursor-pointer shadow-lg">
-      {/* {process.env.REACT_APP_ENABLE_API === "true" && (
+      {/* {import.meta.env.REACT_APP_ENABLE_API === "true" && (
         <PublishCollection
           isOpen={publishOpen}
           setOpen={(val) => setPublishOpen(val)}
@@ -57,7 +57,7 @@ export const CollectionMenu: React.FC<{ collectionId: string }> = ({
             {
               title: "Publish",
               prefix: <ShareIcon className={iconSize} />,
-              disabled: true || process.env.REACT_APP_ENABLE_API !== "true",
+              disabled: true || import.meta.env.REACT_APP_ENABLE_API !== "true",
               onClick: () => nav(`/publishCollection/${collectionId}`),
             },
           ]}

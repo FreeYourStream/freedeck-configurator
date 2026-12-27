@@ -11,21 +11,21 @@ export const LoginModal: React.FC<{}> = () => {
       <div className="p-8 flex justify-between gap-4">
         <FDButton
           onClick={() =>
-            (window.location.href = `${process.env.REACT_APP_API_URL}/auth/google`)
+            (window.location.href = `${import.meta.env.REACT_APP_API_URL}/auth/google`)
           }
         >
           Google
         </FDButton>
         <FDButton
           onClick={() =>
-            (window.location.href = `${process.env.REACT_APP_API_URL}/auth/github`)
+            (window.location.href = `${import.meta.env.REACT_APP_API_URL}/auth/github`)
           }
         >
           Github
         </FDButton>
         <FDButton
           onClick={() =>
-            (window.location.href = `${process.env.REACT_APP_API_URL}/auth/discord`)
+            (window.location.href = `${import.meta.env.REACT_APP_API_URL}/auth/discord`)
           }
         >
           Discord

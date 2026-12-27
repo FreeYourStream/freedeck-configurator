@@ -17,9 +17,23 @@ export const ActionValue = {
 };
 
 export enum FDSettings {
-  absolute_brightness,
-  change_brightness,
+  // Persisted values predate the firmware command numbers.
+  absolute_brightness = 0,
+  decrease_brightness = 1,
+  increase_brightness = 2,
 }
+
+export const FDSettingsLabels: Record<FDSettings, string> = {
+  [FDSettings.absolute_brightness]: "Set Brightness",
+  [FDSettings.decrease_brightness]: "Decrease Brightness",
+  [FDSettings.increase_brightness]: "Increase Brightness",
+};
+
+export const FDSettingsCommands: Record<FDSettings, number> = {
+  [FDSettings.absolute_brightness]: 3,
+  [FDSettings.decrease_brightness]: 1,
+  [FDSettings.increase_brightness]: 2,
+};
 
 export enum ETextPosition {
   right = "right",

@@ -27,7 +27,7 @@ const main = async () => {
   const awaitedDefaultAppState = await defaultAppState();
   client = new ApolloClient({
     cache: new InMemoryCache(),
-    uri: process.env.REACT_APP_API_URL + "/graphql",
+    uri: import.meta.env.REACT_APP_API_URL + "/graphql",
     credentials: "include",
   });
 

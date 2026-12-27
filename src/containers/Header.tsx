@@ -233,10 +233,10 @@ export const Header: React.FC<{}> = () => {
             Settings
           </FDButton>
 
-          {process.env.REACT_APP_ENABLE_API === "true" && (
+          {import.meta.env.REACT_APP_ENABLE_API === "true" && (
             <LoginLogoutButtons />
           )}
-          {process.env.REACT_APP_API_COMING_SOON === "true" && (
+          {import.meta.env.REACT_APP_API_COMING_SOON === "true" && (
             <FDButton
               onClick={() =>
                 (document.location = "https://fddev.freeyourstream.com")

@@ -7,8 +7,12 @@ export const ButtonValuesSchema = Joi.object({
   [EAction.hotkeys]: Joi.array().items(Joi.number()).failover([]).required(),
   [EAction.settings]: Joi.object({
     setting: Joi.number()
-      .valid(FDSettings.absolute_brightness, FDSettings.change_brightness)
-      .failover(FDSettings.change_brightness)
+      .valid(
+        FDSettings.absolute_brightness,
+        FDSettings.decrease_brightness,
+        FDSettings.increase_brightness
+      )
+      .failover(FDSettings.decrease_brightness)
       .required(),
     value: Joi.number().failover(128).required(),
   }).required(),

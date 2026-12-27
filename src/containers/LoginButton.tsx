@@ -27,7 +27,7 @@ export const LoginLogoutButtons: React.FC = () => {
       title: "Logout",
       prefix: <ArrowLeftOnRectangleIcon className={iconSize} />,
       onClick: () =>
-        (window.location.href = `${process.env.REACT_APP_API_URL}/logout`),
+        (window.location.href = `${import.meta.env.REACT_APP_API_URL}/logout`),
     });
   } else {
     entries.push({

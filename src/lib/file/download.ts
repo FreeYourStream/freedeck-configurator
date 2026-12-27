@@ -1,7 +1,7 @@
 import { writeBinaryFile } from "@tauri-apps/api/fs";
 
 export const download = async (data: Buffer) => {
-  if ("__TAURI_IPC__" in window) {
+  if (typeof window.__TAURI_IPC__ === "function") {
     // todo: fix this not downloading
     const { save } = await import("@tauri-apps/api/dialog");
     const path = await save({
@@ -12,7 +12,7 @@ export const download = async (data: Buffer) => {
   } else {
     var a = document.createElement("a");
     document.body.appendChild(a);
-    const blob = new Blob([data], { type: "octet/stream" });
+    const blob = new Blob([Uint8Array.from(data)], { type: "octet/stream" });
     const url = window.URL.createObjectURL(blob);
     a.href = url;
     a.download = "config.bin";

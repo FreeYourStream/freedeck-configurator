@@ -70,6 +70,21 @@ export const Device: React.FC<{}> = () => {
     setHOptions(hArray);
   }, [configState.width, configState.height]);
 
+  const setDimensions = (data: { width?: number; height?: number }) => {
+    const width = data.width ?? configState.width;
+    const height = data.height ?? configState.height;
+
+    if (width * height < configState.width * configState.height) {
+      window.advancedConfirm(
+        "Warning",
+        "If you accept, the last displays that won't fit into the smaller layout will be deleted from every page.",
+        () => configDispatch.setDimensions({ width, height })
+      );
+    } else {
+      configDispatch.setDimensions({ width, height });
+    }
+  };
+
   return (
     <ScrollListContainer>
       <TitleBox title="Device Settings">
@@ -77,21 +92,13 @@ export const Device: React.FC<{}> = () => {
           <Label>FreeDeck Layout:</Label>
           <div className="flex items-center">
             <DisplayCountDropDown
-              onChange={(width) => {
-                if (width < configState.width)
-                  window.advancedConfirm(
-                    "Warning",
-                    "If you accept, we will delete all displays that won't fit into the lesser amount of screens",
-                    () => configDispatch.setDimensions({ width })
-                  );
-                else configDispatch.setDimensions({ width });
-              }}
+              onChange={(width) => setDimensions({ width })}
               value={configState.width}
               options={widthOptions}
             />
             <XMarkIcon className="w-5 h-5 mx-2" />
             <DisplayCountDropDown
-              onChange={(height) => configDispatch.setDimensions({ height })}
+              onChange={(height) => setDimensions({ height })}
               value={configState.height}
               options={heightOptions}
             />

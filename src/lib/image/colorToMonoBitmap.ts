@@ -28,7 +28,7 @@ export const colorBitmapToMonochromeBitmap = async (
   }
   //put a monochrome bitmap header above the body again
   return Buffer.concat([
-    new Buffer(monochrome128by64BitmapHeader()),
-    new Buffer(monochromeBody),
+    Buffer.from(monochrome128by64BitmapHeader()),
+    Buffer.from(monochromeBody),
   ]);
 };

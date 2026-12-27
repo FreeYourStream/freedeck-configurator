@@ -1,4 +1,3 @@
-import preval from "preval.macro";
 import React from "react";
 
 import packageJson from "../../package.json";
@@ -17,11 +16,11 @@ export const About: React.FC = () => {
         </Row>
         <Row>
           <Label>Build:</Label>
-          <Value>{preval`module.exports = new Date().getTime()`}</Value>
+          <Value>{__BUILD_TIME__}</Value>
         </Row>
         <Row>
           <Label>Commit:</Label>
-          <Value>{preval`module.exports = require('child_process').execSync("git rev-parse --short HEAD").toString()`}</Value>
+          <Value>{__GIT_COMMIT__}</Value>
         </Row>
       </TitleBox>
     </ScrollListContainer>
