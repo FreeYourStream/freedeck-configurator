@@ -24,9 +24,13 @@ const writeAction = (
   );
   switch (buttonAction.mode) {
     case EAction.changePage:
-      const pageIndex = pages.sorted.findIndex(
-        (id) => id === buttonAction.values[EAction.changePage]
-      );
+      const targetPageId = buttonAction.values[EAction.changePage];
+      const pageIndex = pages.sorted.findIndex((id) => id === targetPageId);
+      if (pageIndex === -1) {
+        throw new Error(
+          `Change Page action points to a missing page: ${targetPageId || "(none)"}`
+        );
+      }
       buttonRows.writeUInt16LE(pageIndex, dataOffset + 1);
       break;
     case EAction.hotkeys:

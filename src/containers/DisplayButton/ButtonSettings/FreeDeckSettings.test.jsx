@@ -165,3 +165,40 @@ it.each([
     }
   }
 });
+
+it.each(["primary", "secondary"])(
+  "reports a missing Change Page target in the %s action",
+  (buttonType) => {
+    const changePageAction = {
+      mode: EAction.changePage,
+      values: { [EAction.changePage]: "deleted-page" },
+      leavePage: { enabled: false },
+    };
+    const noopAction = {
+      mode: EAction.noop,
+      values: {},
+      leavePage: { enabled: false },
+    };
+    const pages = {
+      sorted: ["page"],
+      byId: {
+        page: {
+          displayButtons: [
+            {
+              button: {
+                primary:
+                  buttonType === "primary" ? changePageAction : noopAction,
+                secondary:
+                  buttonType === "secondary" ? changePageAction : noopAction,
+              },
+            },
+          ],
+        },
+      },
+    };
+
+    expect(() => createButtonBody(pages)).toThrow(
+      "Change Page action points to a missing page: deleted-page"
+    );
+  }
+);
