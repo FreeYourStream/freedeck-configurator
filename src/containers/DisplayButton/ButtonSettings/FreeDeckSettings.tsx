@@ -1,6 +1,10 @@
 import React from "react";
 
-import { EAction, FDSettings } from "../../../definitions/modes";
+import {
+  EAction,
+  FDSettings,
+  FDSettingsLabels,
+} from "../../../definitions/modes";
 import { ButtonSetting } from "../../../generated";
 import { Label, Value } from "../../../lib/components/LabelValue";
 import { Row } from "../../../lib/components/Row";
@@ -28,16 +32,18 @@ export const FreeDeckSettings: React.FC<{
             })
           }
           options={[
-            { text: "Select Setting", value: -1 },
             {
-              text: "Decrease Brightness",
-              value: FDSettings.change_brightness,
+              text: FDSettingsLabels[FDSettings.decrease_brightness],
+              value: FDSettings.decrease_brightness,
             },
             {
-              text: "Increase Brightness",
-              value: FDSettings.change_brightness,
+              text: FDSettingsLabels[FDSettings.increase_brightness],
+              value: FDSettings.increase_brightness,
             },
-            { text: "Set Brightness", value: FDSettings.absolute_brightness },
+            {
+              text: FDSettingsLabels[FDSettings.absolute_brightness],
+              value: FDSettings.absolute_brightness,
+            },
           ]}
         />
       </Row>

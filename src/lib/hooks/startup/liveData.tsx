@@ -1,5 +1,4 @@
 import { useEffect } from "react";
-import * as workerInterval from "worker-interval";
 
 import { StateRef } from "../../../App";
 import { getEmptyConvertedImage } from "../../../definitions/emptyConvertedImage";
@@ -8,6 +7,7 @@ import { Config, DisplayButton, LiveMode } from "../../../generated";
 import { AppState } from "../../../states/appState";
 import { colorBitmapToMonochromeBitmap } from "../../image/colorToMonoBitmap";
 import { _composeText } from "../../image/composeImage";
+import * as workerInterval from "../../workers/interval";
 
 const composeGraph = async (
   label: string,

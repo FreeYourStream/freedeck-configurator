@@ -18,18 +18,20 @@ jobs:
     # Steps represent a sequence of tasks that will be executed as part of the job
     steps:
       # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
 
       - name: Setup Node.js environment
-        uses: actions/setup-node@v1
+        uses: actions/setup-node@v6
         with:
-          # Version Spec of the version to use.  Examples: 10.x, 10.15.1, >=10.15.0
-          node-version: 16 # optional, default is 10.x
+          node-version-file: .nvmrc
 
-      - name: npm i
+      - name: npm ci
         # You may pin to the exact commit or the version.
         # uses: EgorDm/gha-yarn-node-cache@5e3a518810b21a8e0e1d236a3db83a18cfc1be9e
-        run: npm i
+        run: npm ci
+
+      - name: Test
+        run: npm test
 
       - name: build
         run: CI=false npm run build
@@ -57,19 +59,19 @@ jobs:
       version: ${{ steps.getversion.outputs.PACKAGE_VERSION }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
       # - name: get version develop
       #   id: getversion
       #   shell: bash
       #   run: echo "::set-output name=PACKAGE_VERSION::$(date -u +%y.%-m.%d)"
       - name: setup node
-        uses: actions/setup-node@v1
+        uses: actions/setup-node@v6
         with:
-          node-version: 16
+          node-version-file: .nvmrc
       - name: get version develop
         id: getversion
         shell: bash
-        run: echo "::set-output name=PACKAGE_VERSION::$(node -p "require('./package.json').version")"
+        run: echo "PACKAGE_VERSION=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
       - name: create dev endpoint
         shell: bash
         run: echo DEV_ENDPOINT='["https://fddev.freeyourstream.com/updater.json"]' >> $GITHUB_ENV
@@ -92,7 +94,7 @@ jobs:
           field: tauri.updater.endpoints
           value: ${{ env.DEV_ENDPOINT }}
           parse_json: true
-      - uses: actions/upload-artifact@v3
+      - uses: actions/upload-artifact@v4
         with:
           name: tauri.conf.json
           path: src-tauri/tauri.conf.json
@@ -110,8 +112,8 @@ jobs:
 
     runs-on: ${{ matrix.platform }}
     steps:
-      - uses: actions/checkout@v2
-      - uses: actions/cache@v3
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
         with:
           path: |
             ~/.cargo/registry
@@ -124,7 +126,7 @@ jobs:
       - name: delete previous bundles
         run: rm -rf src-tauri/target/release/bundle
         shell: bash
-      - uses: actions/cache@v3
+      - uses: actions/cache@v4
         with:
           path: |
             node_modules
@@ -133,9 +135,9 @@ jobs:
             ${{ runner.os }}-dev-node-${{ hashFiles('**/package-lock.json') }}
             ${{ runner.os }}-dev-node-
       - name: setup node
-        uses: actions/setup-node@v1
+        uses: actions/setup-node@v6
         with:
-          node-version: 16
+          node-version-file: .nvmrc
       - name: install Rust stable
         uses: actions-rs/toolchain@v1
         with:
@@ -149,7 +151,7 @@ jobs:
         shell: bash
         run: rm -f src-tauri/tauri.conf.json
       - name: acquire modified tauri.conf.json
-        uses: actions/download-artifact@v3
+        uses: actions/download-artifact@v4
         with:
           name: tauri.conf.json
           path: src-tauri
@@ -162,19 +164,19 @@ jobs:
         id: readmacsig
         if: matrix.platform == 'macos-latest'
         run: |
-          echo "::set-output name=signature::$(cat src-tauri/target/release/bundle/macos/freedeck-configurator-dev.app.tar.gz.sig)"
+          echo "signature=$(cat src-tauri/target/release/bundle/macos/freedeck-configurator-dev.app.tar.gz.sig)" >> "$GITHUB_OUTPUT"
       - name: read signatures
         id: readwinsig
         if: matrix.platform == 'windows-latest'
         shell: bash
         run: |
-          echo "::set-output name=signature::$(cat src-tauri/target/release/bundle/msi/freedeck-configurator-dev_${{ needs.create-tauriconfjson.outputs.version }}_x64_en-US.msi.zip.sig)"
+          echo "signature=$(cat src-tauri/target/release/bundle/msi/freedeck-configurator-dev_${{ needs.create-tauriconfjson.outputs.version }}_x64_en-US.msi.zip.sig)" >> "$GITHUB_OUTPUT"
       - name: read signatures
         id: readlinuxsig
         if: matrix.platform == 'ubuntu-latest'
         run: |
-          echo "::set-output name=signature::$(cat src-tauri/target/release/bundle/appimage/freedeck-configurator-dev_${{ needs.create-tauriconfjson.outputs.version }}_amd64.AppImage.tar.gz.sig)"
-      - uses: actions/upload-artifact@v3
+          echo "signature=$(cat src-tauri/target/release/bundle/appimage/freedeck-configurator-dev_${{ needs.create-tauriconfjson.outputs.version }}_amd64.AppImage.tar.gz.sig)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.platform }}
           path: src-tauri/target/release/bundle/**/*
@@ -184,7 +186,7 @@ jobs:
       - build-tauri
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/download-artifact@v3
+      - uses: actions/download-artifact@v4
       - name: debug
         run: ls -R
       - uses: ncipollo/release-action@v1
@@ -203,7 +205,7 @@ jobs:
       - create-tauriconfjson
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
       - name: create timestamp
         run: echo "NOW=$(date -u +'%Y-%m-%dT%H:%M:%SZ')" >> $GITHUB_ENV
       - name: create-json

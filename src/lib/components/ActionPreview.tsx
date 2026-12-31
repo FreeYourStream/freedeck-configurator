@@ -6,7 +6,7 @@ import c from "clsx";
 import React, { useContext } from "react";
 
 import { EMediaKeys } from "../../definitions/keys";
-import { EAction, FDSettings } from "../../definitions/modes";
+import { EAction, FDSettings, FDSettingsLabels } from "../../definitions/modes";
 import { ButtonSetting, Page } from "../../generated";
 import { ConfigStateContext } from "../../states/configState";
 import { useTranslateKeyboardLayout } from "../localisation/keyboard";
@@ -59,22 +59,26 @@ const Pill: React.FC<{
             </span>
           </div>
         )}
-      {button.mode === EAction.settings &&
-        !!button.values[EAction.settings].setting && (
-          <div className={c(pillClassName, "bg-gray-500")}>
-            <span>{button.values[EAction.settings].value}</span>
-            {button.values[EAction.settings].setting ===
-              FDSettings.absolute_brightness &&
-              button.values[EAction.settings].value !== undefined && (
-                <span>
-                  {(
-                    (button.values[EAction.settings].value! / 255) *
-                    100
-                  ).toFixed(0)}
-                </span>
-              )}
-          </div>
-        )}
+      {button.mode === EAction.settings && (
+        <div className={c(pillClassName, "bg-gray-500")}>
+          <span
+            className="min-w-0 truncate"
+            title={FDSettingsLabels[button.values[EAction.settings].setting]}
+          >
+            {FDSettingsLabels[button.values[EAction.settings].setting]}
+          </span>
+          {button.values[EAction.settings].setting ===
+            FDSettings.absolute_brightness &&
+            button.values[EAction.settings].value !== undefined && (
+              <span className="flex-shrink-0">
+                {((button.values[EAction.settings].value / 255) * 100).toFixed(
+                  0
+                )}
+                %
+              </span>
+            )}
+        </div>
+      )}
       {/* @ts-ignore*/}
       {button.mode !== EAction.noop && !button.values[button.mode] && (
         <div className={c(pillClassName, "bg-danger-500")}>

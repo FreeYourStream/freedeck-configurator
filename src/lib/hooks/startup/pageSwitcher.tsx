@@ -1,9 +1,9 @@
 import { invoke } from "@tauri-apps/api";
 import { useEffect } from "react";
-import * as workerInterval from "worker-interval";
 
 import { Config } from "../../../generated";
 import { AppState } from "../../../states/appState";
+import * as workerInterval from "../../workers/interval";
 
 let lastWindowName = "";
 

@@ -2,9 +2,8 @@ const defaultTheme = require("tailwindcss/defaultTheme");
 
 module.exports = {
   important: true,
-  purge: {
-    content: ["./src/**/*.{ts,tsx,js,jsx,}", "./public/**/*"],
-    safelist: [
+  content: ["./index.html", "./src/**/*.{ts,tsx,js,jsx}"],
+  safelist: [
       "grid-cols-1",
       "grid-cols-2",
       "grid-cols-3",
@@ -37,9 +36,8 @@ module.exports = {
       "grid-rows-14",
       "grid-rows-15",
       "grid-rows-16",
-    ],
-  },
-  darkMode: false, // or 'media' or 'class'
+  ],
+  darkMode: "media",
   theme: {
     fontFamily: {
       sans: ["Nunito Sans", ...defaultTheme.fontFamily.sans],

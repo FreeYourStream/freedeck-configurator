@@ -12,11 +12,23 @@ The hardware related info can be found [here](https://github.com/freeyourstream/
 
 ## Setup (for developers only)
 
+Use Node.js 24.15 or newer in the Node 24 LTS release line; `.nvmrc` pins the
+version used by CI. In WSL, install and use Node 24 inside WSL, even if Node is
+already installed on Windows. If you use nvm, run `nvm install` and `nvm use`
+in the project directory.
+
+Install dependencies and start the web app with:
+
 ```bash
-npm i; npm start
+npm ci
+npm start
 ```
 
-thats it
+Run `npm test` for the regression tests and `npm run build` for a production
+build in `build/`. The Tauri desktop commands remain `npm run tauri:dev` and
+`npm run tauri:build`.
+
+Avoid `npm audit fix --force`: it can install incompatible major versions.
 
 ## Usage
 
@@ -93,7 +105,7 @@ This can be usefull if you have a mute button for Discord or Teamspeak. Then you
 - **Hot Key** This mode is for triggering hot keys on your computer. It presses up to 7 keys simultaneously and then releases them. You can just choose the keys you want from the dropdown menu or click the _Click to recognize_ box which than scans which keys you press. You should use the _Click to recognize_ box because of different keyboard layouts are not really supported yet. If you want to delete a key you entered just click it. Drag and drop reordering is not possible yet!
 - **Special Keys** This mode is for some special keys like volume up and down, play and pause
 - **Text** This mode differs from the hotkey mode in two ways. Firstly it allows up to 15 key presses in stead of 7 but it has no longpress support. Secondly it releases every key after being pressed (except for ctrl, alt, shift and win). It's usefull for entering text into spreadsheets or similar. To enter keys which should be pressed click the black box below and start typing.
-- **Settings** This mode lets you change FreeDeck settings on the fly. For now it's only the brightness.
+- **Settings** This mode lets you decrease, increase, or set the brightness.
 
 ### General Settings
 
@@ -110,7 +122,6 @@ The general settings can be found here. Here you can set different things includ
    Go to the general settings menu in the top right corner of your screen to find these new settings.
 2. **Quick Serial upload and download** If you've once connected successfully over serial to a FreeDeck, it will automatically reconnect the next you open the configurator and will replace the up and download buttons. If you wish to use the normal way again, just click the litte lock icon next to the url bar and delete the serial connection there. After reloading the page the old buttons appear. (ToDo make this configurable)
 
-## Known issues
+## Layout changes
 
-- When i change the display layout (width or height) the already created pages don't create additional displays.
-  - Solution: Just change this before pressing `Add Page`
+Reducing the display count prompts for confirmation before deleting displays that no longer fit.

@@ -18,7 +18,7 @@ export interface ButtonValues {
   changePage?: string;
   hotkeys: number[];
   settings: {
-    setting: 0 | 1;
+    setting: 0 | 1 | 2;
     value: number;
   };
   special_keys: number;

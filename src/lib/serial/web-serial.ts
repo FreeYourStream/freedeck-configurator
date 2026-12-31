@@ -88,7 +88,7 @@ export class WebSerialConnector implements SerialConnector {
       await this.writer.write(arrBuff);
       await sleep(1);
     } else {
-      const arrBuff = new Buffer([...data]);
+      const arrBuff = Buffer.from([...data]);
       await this.writer.write(arrBuff);
       return;
     }

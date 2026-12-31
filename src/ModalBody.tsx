@@ -35,7 +35,7 @@ export const ModalBody = () => {
         element={<CollectionSettingsModal />}
       />
       <Route path="/settings" element={<GlobalSettings />} />
-      {process.env.REACT_APP_ENABLE_API === "true" && (
+      {import.meta.env.REACT_APP_ENABLE_API === "true" && (
         <>
           <Route path="/login" element={<LoginModal />} />
           <Route path="/hub/*" element={<FDHub />} />

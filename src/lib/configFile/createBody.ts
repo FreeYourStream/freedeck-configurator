@@ -1,4 +1,9 @@
-import { ActionValue, EAction, FDSettings } from "../../definitions/modes";
+import {
+  ActionValue,
+  EAction,
+  FDSettings,
+  FDSettingsCommands,
+} from "../../definitions/modes";
 import { DisplayButton, Pages } from "../../generated";
 import { ROW_SIZE } from "./consts";
 import { optimizeForSSD1306 } from "./ssd1306";
@@ -19,9 +24,13 @@ const writeAction = (
   );
   switch (buttonAction.mode) {
     case EAction.changePage:
-      const pageIndex = pages.sorted.findIndex(
-        (id) => id === buttonAction.values[EAction.changePage]
-      );
+      const targetPageId = buttonAction.values[EAction.changePage];
+      const pageIndex = pages.sorted.findIndex((id) => id === targetPageId);
+      if (pageIndex === -1) {
+        throw new Error(
+          `Change Page action points to a missing page: ${targetPageId || "(none)"}`
+        );
+      }
       buttonRows.writeUInt16LE(pageIndex, dataOffset + 1);
       break;
     case EAction.hotkeys:
@@ -36,13 +45,14 @@ const writeAction = (
       );
       break;
     case EAction.settings:
-      buttonRows.writeUInt8(
-        buttonAction.values[EAction.settings].setting!,
-        dataOffset + 1
-      );
+      const setting = buttonAction.values[EAction.settings].setting;
+      const command = FDSettingsCommands[setting];
+      if (command === undefined) {
+        throw new Error(`Unknown FreeDeck setting: ${setting}`);
+      }
+      buttonRows.writeUInt8(command, dataOffset + 1);
       if (
-        buttonAction.values[EAction.settings].setting ===
-        FDSettings.absolute_brightness
+        setting === FDSettings.absolute_brightness
       )
         buttonRows.writeUInt8(
           buttonAction.values[EAction.settings].value!,
@@ -63,7 +73,7 @@ const writeAction = (
 export const createButtonBody = (pages: Pages) => {
   const buttonRowCount =
     pages.sorted.length * pages.byId[pages.sorted[0]].displayButtons.length;
-  let buttonRows = new Buffer(ROW_SIZE * buttonRowCount);
+  let buttonRows: Buffer = Buffer.alloc(ROW_SIZE * buttonRowCount);
   pages.sorted.forEach((pageId, pageIndex) => {
     const page = pages.byId[pageId];
     page.displayButtons.forEach((db, buttonIndex) => {
@@ -78,7 +88,7 @@ export const createButtonBody = (pages: Pages) => {
 };
 
 export const createImageBody = (pages: Pages) => {
-  let imageBuffer = new Buffer(0);
+  let imageBuffer = Buffer.alloc(0);
   const bmpHeaderSize =
     pages.byId[
       pages.sorted[0]
@@ -87,7 +97,7 @@ export const createImageBody = (pages: Pages) => {
   pages.sorted.forEach((id) => {
     const page = pages.byId[id];
     page.displayButtons.forEach((db) => {
-      const hasLiveData = new Buffer(1);
+      const hasLiveData = Buffer.alloc(1);
       hasLiveData.writeUInt8(
         db.live.top !== "none" || db.live.bottom !== "none" ? 1 : 0,
         0
